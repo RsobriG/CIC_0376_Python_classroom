@@ -1,8 +1,18 @@
-# Activitat 4.3 — Cerca i validació amb for
+# Activitat 4.3 — Transformació de strings i llistes amb for
+
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA4. Aplica bucles `for` per recórrer seqüències i defineix funcions per resoldre problemes iteratius. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
 
 ## Objectiu
 
-Practicar els patrons de cerca amb bandera (*flag*) i de validació de tots els elements d'una seqüència.
+Practicar la construcció d'un nou string o d'una nova llista recorrent-ne un altre amb `for`: transformar, filtrar, invertir i recórrer per posició amb `range(len(...))`.
 
 ## Avaluació
 
@@ -10,32 +20,35 @@ Aquesta activitat s'avalua amb APTE / NO APTE.
 
 ## Enunciat
 
-Donada la llista `inventari = ["cable", "carregador", "auriculars", "funda"]`:
+1. **Majúscules lletra a lletra.** Donat `text = "Institut CIC"`, construeix amb un `for` un nou string amb totes les lletres en majúscules. No pots fer servir `.upper()` sobre tot el string: aplica'l a cada caràcter.
 
-1. Demana a l'usuari un nom de producte amb `input()` i, amb un `for` i una variable booleana, comprova si és a l'`inventari`. Imprimeix `"Trobat"` o `"No trobat"`.
-2. Fes el mateix exercici, però ara sense `for`, fent servir directament l'operador `in`. Comprova que dona el mateix resultat.
-3. Donada `edats = [22, 19, 17, 25, 20]`, escriu un `for` amb una variable `tots_majors` que acabi valent `True` només si totes les edats són `>= 18`.
-4. Sobre la mateixa llista `edats`, compta amb un `for` quantes persones són menors de `18`.
-5. Calcula el mínim d'`edats` "a mà" amb un `for` (patró acumulador amb comparació, com el màxim de l'activitat anterior però al revés).
+2. **Filtratge.** Donada `paraules = ["sol", "cotxe", "mar", "bicicleta", "flor"]`, construeix una nova llista `llargues` amb només les paraules de més de 3 lletres.
+
+3. **Transformació.** Amb la mateixa llista, construeix una nova llista `longituds` amb la longitud de cada paraula, en el mateix ordre.
+
+4. **Invertir.** Donat `nom = "python"`, construeix amb un `for` el string invertit (sense slicing). Després comprova en una línia que el resultat és igual a `nom[::-1]`.
+
+5. **Per posició.** Donat `text2 = "Programa"`, construeix amb `for` i `range(len(text2))` un string amb només els caràcters de les posicions **senars** (1, 3, 5...). Escriu també l'expressió de slicing que dona el mateix resultat.
+
+6. **Immutabilitat.** Escriu en un comentari quin error dona `text[0] = "i"` i per què. Després, sense modificar `text`, crea una variable `text_nou` que valgui `"institut CIC"` fent servir concatenació i slicing.
 
 ## Depuració amb VSCode
 
-El següent codi hauria de dir si `"funda"` és a l'inventari, però sempre diu `"No trobat"` encara que hi sigui:
+El següent codi hauria d'imprimir `"PYTHON"`, però només imprimeix `"N"`:
 
 ```python
-inventari = ["cable", "carregador", "auriculars", "funda"]
-trobat = False
-for article in inventari:
-    if article == "funda":
-        trobat = False
-print("Trobat" if trobat else "No trobat")
+text = "python"
+for c in text:
+    resultat = ""
+    resultat += c.upper()
+print(resultat)
 ```
 
-1. Posa un breakpoint dins de l'`if` i executa amb F5.
-2. Fes "step over" i mira com canvia (o no) el valor de `trobat` a la finestra de variables quan `article` val `"funda"`.
-3. Identifica la línia exacta que impedeix que `trobat` es marqui correctament.
-4. Corregeix-ho i explica per escrit (2-3 línies) la causa del bug.
+1. Posa un breakpoint a la línia `resultat += c.upper()` i executa amb F5.
+2. A cada volta, mira a la finestra de variables quin valor té `c` i quin valor té `resultat` **abans** i **després** de fer "step over".
+3. Identifica la línia que fa que `resultat` no creixi.
+4. Corregeix el bug i explica per escrit (2-3 línies) la causa. És un error de sintaxi, d'execució o de lògica?
 
 ## Com entregar-ho
 
-Un fitxer `.py` amb els 5 exercicis i el codi corregit, més una captura de pantalla del depurador aturat quan `article` val `"funda"`.
+Un fitxer `.py` amb els 6 exercicis i el codi corregit, més una captura de pantalla del depurador aturat a la segona o tercera volta del bucle, amb la finestra de variables visible.

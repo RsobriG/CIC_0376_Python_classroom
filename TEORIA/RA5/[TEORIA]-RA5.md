@@ -155,6 +155,33 @@ print(a)         # [1, 2, 3, 4]  (sense el 99)
 [0] * 3           # [0, 0, 0]
 ```
 
+* **Identitat (`is`) vs igualtat (`==`)** (objectius 1.3.5 i 1.4.5 de Certiport):
+  * `a == b` compara el **contingut**: és `True` si les dues llistes tenen els mateixos elements.
+  * `a is b` compara si són **el mateix objecte**: és `True` només si les dues variables apunten a la
+    mateixa llista (com passa després de `b = a`).
+  * `is not` és la negació de `is`.
+
+```python
+a = [1, 2, 3]
+b = a            # mateixa llista
+c = a.copy()     # llista nova amb el mateix contingut
+
+print(a == b, a is b)   # True True
+print(a == c, a is c)   # True False   <-- mateix contingut, objectes diferents
+print(a is not c)       # True
+```
+
+  * És exactament la diferència entre referència i còpia: si `a is b` és `True`, modificar `b`
+    modifica `a`.
+  * Per comparar **valors** (números, strings, llistes) cal fer servir sempre `==`. `is` es reserva
+    per comprovar si una variable és `None`: `if resultat is None:`.
+
+* **Depurar llistes amb VSCode.** Un `IndexError` o una llista que canvia "sola" (perquè en
+  realitat és la mateixa que una altra) són els dos bugs més habituals. Abans de canviar codi a
+  cegues, posa un breakpoint i desplega la llista al panell **Variables**: es veuen tots els
+  elements amb el seu índex. Si dues variables apunten a la mateixa llista, en modificar-ne una
+  canvien totes dues al panell. Vegeu `GUIES/Com_Debugar_amb_VSCode.md`.
+
 ### Exemples addicionals
 
 Cas normal — `.pop(i)` amb índex concret (a diferència de `.pop()` sense argument, que treu l'últim):
@@ -229,8 +256,8 @@ for n in notes:
 print(dobles)     # [14, 8, 18, 10]
 ```
 
-* **List comprehension** (forma abreujada, molt habitual en codi Python real i que apareix al PE1
-  a nivell de reconeixement, no cal dominar-la per escriure-la):
+* **List comprehension** (forma abreujada, molt habitual en codi Python real; cal saber-la reconèixer
+  i llegir, no cal dominar-la per escriure-la):
 
 ```python
 aprovats = [n for n in notes if n >= 5]
@@ -239,6 +266,35 @@ dobles = [n * 2 for n in notes]
 
 * Compte amb modificar una llista **mentre** la recorres amb `for` (pot saltar-se elements o donar
   resultats inesperats); és més segur construir-ne una de nova.
+
+* **`random` amb llistes** (objectiu 6.2.3 de Certiport). El mòdul `random` s'ha d'importar al
+  principi del fitxer amb `import random` (els mòduls es veuran a fons a la S30).
+
+| Funció | Què fa | Retorna |
+| :---- | :---- | :---- |
+| `random.choice(llista)` | Tria un element a l'atzar | l'element triat |
+| `random.shuffle(llista)` | Barreja la llista **in place** | `None` |
+| `random.sample(llista, k)` | Tria `k` elements diferents a l'atzar (sense repetir posicions) | una **llista nova** |
+
+```python
+import random
+
+alumnes = ["Anna", "Pau", "Joan", "Laia"]
+print(random.choice(alumnes))      # p. ex. Joan
+print(random.sample(alumnes, 2))   # p. ex. ['Laia', 'Anna']  (alumnes no canvia)
+
+barrejats = alumnes.copy()
+random.shuffle(barrejats)          # modifica barrejats, retorna None
+print(barrejats)                   # p. ex. ['Pau', 'Laia', 'Anna', 'Joan']
+```
+
+  * `random.shuffle()` es comporta com `.sort()`: modifica la llista i retorna `None`. Per tant,
+    `x = random.shuffle(llista)` deixa `x` amb el valor `None`. Si cal conservar l'ordre original,
+    primer es fa una còpia.
+  * `random.sample(llista, k)` amb `k` més gran que la longitud de la llista dona `ValueError`.
+  * `random.choice([])` (llista buida) dona `IndexError`.
+  * Els resultats canvien a cada execució. A l'examen no es demana el valor exacte, sinó què pot
+    retornar (quin tipus, quants elements, si la llista original canvia).
 
 ### Exemples addicionals
 

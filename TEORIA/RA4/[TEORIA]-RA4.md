@@ -1,6 +1,6 @@
-# TEORIA — RA4. Aplica bucles `for` per recórrer seqüències i resoldre problemes iteratius
+# TEORIA — RA4. Aplica bucles `for` per recórrer seqüències i defineix funcions per resoldre problemes iteratius
 
-Objectiu general: dominar el bucle `for` sobre `range()` i sobre seqüències (strings, llistes), combinar-lo amb acumuladors, `break`/`continue` i bucles niuats, i saber llegir/predir l'execució de codi amb `for` — l'habilitat més preguntada al Mòdul 3 de l'examen PCEP (PE1).
+Objectiu general: dominar el bucle `for` sobre `range()` i sobre seqüències (strings, llistes), combinar-lo amb acumuladors, cerques, `break`/`continue`/`pass` i bucles niuats, i definir funcions pròpies (`def`, `return`, paràmetres, valors per defecte, docstrings) per organitzar la solució. Cobreix els objectius 2.2 (iteració) i 4.1-4.2 (documentació i funcions) de l'examen IT Specialist – Python de Certiport.
 
 ---
 
@@ -21,7 +21,7 @@ for lletra in "casa":
   * `range(stop)` → de `0` a `stop-1`. `range(5)` → `0,1,2,3,4` (5 valors, **mai inclou `stop`**).
   * `range(start, stop)` → de `start` a `stop-1`. `range(2, 6)` → `2,3,4,5`.
   * `range(start, stop, step)` → salta de `step` en `step`. `range(0, 10, 2)` → `0,2,4,6,8`. Si `step` és negatiu, compta cap enrere: `range(5, 0, -1)` → `5,4,3,2,1`.
-* Nombre d'elements que genera `range(start, stop, step)`: `max(0, ceil((stop-start)/step))`. Detall clau del PE1: `range(3, 3)` i `range(5, 2)` (sense step negatiu) **no generen cap valor** (0 iteracions), no donen error.
+* Nombre d'elements que genera `range(start, stop, step)`: `max(0, ceil((stop-start)/step))`. Detall important: `range(3, 3)` i `range(5, 2)` (sense step negatiu) **no generen cap valor** (0 iteracions), no donen error.
 * `for i in range(len(llista))` és el patró clàssic per recórrer una llista **amb accés a l'índex** alhora:
 
 ```python
@@ -33,7 +33,7 @@ for i in range(len(noms)):
 # 2 Cia
 ```
 
-* `for...else`: la clàusula `else` d'un `for` s'executa **només si el bucle acaba sense `break`**. És poc habitual però apareix al PE1.
+* `for...else`: la clàusula `else` d'un `for` s'executa **només si el bucle acaba sense `break`**. És poc habitual i no és als objectius de Certiport, però cal reconèixer-lo si apareix.
 
 ### Exemples addicionals
 
@@ -80,20 +80,23 @@ else:
 
 ---
 
-## Sessió S15 — for II (a): sumatoris i comptadors sobre seqüències numèriques (21/12/2026)
+## Sessió S15 — for II: sumatoris, comptadors, cerca i validació de dades (21/12/2026)
 
-* Patró **acumulador**: una variable que es va actualitzant a cada volta del bucle. Cal **inicialitzar-la abans** del `for`.
+Quatre patrons que es repeteixen a tots els problemes amb `for`. Tots segueixen la mateixa idea:
+una variable **inicialitzada abans** del bucle que es va actualitzant a cada volta.
+
+* Patró **acumulador**: suma (o producte, o concatenació) de tots els elements.
 
 ```python
 notes = [6, 8, 4, 9, 7]
 suma = 0
 for n in notes:
-    suma = suma + n   # equivalent a: suma += n
-print(suma)      # 34
+    suma += n          # equivalent a: suma = suma + n
+print(suma)            # 34
 print(suma / len(notes))   # mitjana: 6.8
 ```
 
-* Patró **comptador condicional**: acumular només quan es compleix una condició.
+* Patró **comptador condicional**: suma 1 només quan es compleix una condició.
 
 ```python
 aprovats = 0
@@ -103,64 +106,31 @@ for n in notes:
 print(aprovats)   # 4
 ```
 
-* Diferència clau que examina el PE1: `suma += n` **modifica** la variable `suma` que ja existia; si t'obliden inicialitzar-la abans del `for`, Python llança `NameError` a la primera volta.
-* `+=`, `-=`, `*=`, `/=` són operadors d'assignació augmentada: `x += 1` és exactament `x = x + 1`, s'executa en cada volta, no és una expressió especial de `for`.
-* Vigila el **tipus** del resultat: `suma / len(notes)` amb `/` sempre dona `float`, encara que la divisió sigui exacta (`10 / 2` → `5.0`, no `5`).
-
-### Exemples addicionals
+* Patró **màxim / mínim**: guarda el més gran (o el més petit) vist fins ara. S'inicialitza amb el
+  **primer element** de la llista, no amb `0`.
 
 ```python
-# Cas normal: acumulador amb una altra operació (producte, no suma)
-notes = [2, 3, 4]
-producte = 1
+maxim = notes[0]
 for n in notes:
-    producte *= n
-print(producte)   # 24
+    if n > maxim:
+        maxim = n
+print(maxim)   # 9
 ```
 
-```python
-# Cas límit: acumulador sobre una llista buida -> es queda amb el valor inicial
-buida = []
-suma = 0
-for n in buida:
-    suma += n
-print(suma)   # 0  (la llista és buida: el cos del bucle no s'executa cap vegada)
-```
-
-```python
-# Error típic: oblidar inicialitzar l'acumulador abans del for
-for n in [1, 2, 3]:
-    total += n   # NameError: name 'total' is not defined
-print(total)
-```
-
-```python
-# L'acumulador no ha de ser sempre numèric: també es pot acumular un string
-paraules = ["Hola", "món", "!"]
-frase = ""
-for p in paraules:
-    frase += p + " "
-print(frase)   # 'Hola món ! '
-```
-
----
-
-## Sessió S16 — for II (b): cerca i validació de dades dins d'una seqüència (28/12/2026)
-
-* Patró **cerca amb bandera (flag)**: recórrer fins trobar (o no) un element.
+* Patró **cerca amb bandera (flag)**: una variable booleana que comença a `False` i passa a `True`
+  si es troba l'element.
 
 ```python
 stock = ["teclat", "ratolí", "monitor"]
-producte = "monitor"
 trobat = False
 for article in stock:
-    if article == producte:
+    if article == "monitor":
         trobat = True
 print(trobat)   # True
 ```
 
-* El mateix es pot fer de manera més directa amb l'operador `in`, que retorna directament `True`/`False` sense necessitat de bucle explícit: `producte in stock`. El PE1 pregunta sovint per la **equivalència** entre el patró manual amb `for`+flag i l'ús directe de `in`.
-* Patró **validació**: comprovar que TOTS els elements compleixen una condició (comptant els que NO la compleixen).
+* Patró **validació**: comprovar que **tots** els elements compleixen una condició. La bandera
+  comença a `True` i passa a `False` si algun element **no** la compleix.
 
 ```python
 edats = [18, 20, 16, 22]
@@ -171,59 +141,102 @@ for e in edats:
 print(tots_majors)   # False
 ```
 
-* Diferència important amb `while`: un `for` sobre una seqüència ja coneguda **sempre acaba** (nombre finit d'elements); no hi ha risc de bucle infinit com amb `while` (tema de RA3).
-* `min()`, `max()` i `sum()` són funcions integrades que fan directament el que faríem "a mà" amb un `for` (buscar el mínim/màxim, sumar). Cal saber-les reconèixer com a alternativa més curta al mateix patró de cerca/acumulació.
+Detalls importants:
+
+* Si no s'inicialitza l'acumulador abans del `for`, la primera volta dona `NameError`.
+* `+=`, `-=`, `*=` són operadors d'assignació augmentada: `x += 1` és exactament `x = x + 1`.
+* La divisió amb `/` sempre dona `float`, encara que sigui exacta: `10 / 2` → `5.0`.
+* Python ja té funcions integrades que fan aquests patrons en una línia: `sum()`, `len()`, `min()`,
+  `max()`, i l'operador `in` per a la cerca (`"monitor" in stock` → `True`). Cal saber escriure el
+  patró amb `for` **i** reconèixer-ne l'equivalent curt.
+* Un `for` sobre una seqüència sempre acaba (té un nombre finit d'elements): no hi ha risc de bucle
+  infinit com amb `while`.
 
 ### Exemples addicionals
 
 ```python
-# Cas normal: cerca amb bandera quan l'element NO hi és
-stock = ["teclat", "ratolí", "monitor"]
-producte = "impressora"
-trobat = False
-for article in stock:
-    if article == producte:
-        trobat = True
-print(trobat)   # False
+# Acumulador amb una altra operació: el producte s'inicialitza a 1, no a 0
+producte = 1
+for n in [2, 3, 4]:
+    producte *= n
+print(producte)   # 24
 ```
 
 ```python
-# Cas límit: validació sobre una llista buida -> es queda amb el valor inicial (True)
-edats = []
+# Cas límit: sobre una llista buida el cos no s'executa i les variables es queden amb el valor inicial
+suma = 0
 tots_majors = True
-for e in edats:
+for e in []:
+    suma += e
     if e < 18:
         tots_majors = False
-print(tots_majors)   # True  (cap element incompleix la condició perquè no n'hi ha cap)
+print(suma, tots_majors)   # 0 True
 ```
 
 ```python
-# L'operador "in" fa exactament el mateix que el patró manual de dalt, en una línia
-stock = ["teclat", "ratolí", "monitor"]
-print("monitor" in stock)   # True
+# Error típic: oblidar inicialitzar l'acumulador
+for n in [1, 2, 3]:
+    total += n   # NameError: name 'total' is not defined
 ```
 
 ```python
-# min(), max() i sum() estalvien escriure el bucle manual de cerca/acumulació
+# Error típic: inicialitzar el màxim a 0 quan tots els valors són negatius
+temperatures = [-3, -7, -1, -5]
+maxim = 0
+for t in temperatures:
+    if t > maxim:
+        maxim = t
+print(maxim)   # 0  -> INCORRECTE: el 0 no és a la llista. Amb maxim = temperatures[0] dona -1
+```
+
+```python
+# L'acumulador també pot ser un string
+frase = ""
+for p in ["Hola", "món", "!"]:
+    frase += p + " "
+print(frase)   # 'Hola món ! '
+```
+
+```python
+# Les funcions integrades fan el mateix que els patrons de dalt
 notes = [6, 8, 4, 9, 7]
-print(min(notes), max(notes), sum(notes))   # 4 9 34
+print(sum(notes), len(notes), min(notes), max(notes))   # 34 5 4 9
+print(4 in notes, 10 in notes)                          # True False
 ```
 
 ---
 
-## Sessió S17 — for II (c): transformació de strings i llistes recorrent-les amb for (04/01/2027)
+## Sessió S16 — for III: transformació de strings i llistes amb for (28/12/2026)
 
-* Recórrer un **string** amb `for` dona, un per un, cada **caràcter** (un string d'1 sola lletra), en ordre:
+* Recórrer un **string** amb `for` dona, un per un i en ordre, cada **caràcter** (un string d'una
+  sola lletra). Recórrer una **llista** dona cada **element**, sigui del tipus que sigui.
+
+```python
+for c in "abc":
+    print(c)        # a, b, c (una per línia)
+for x in [10, "hola", True]:
+    print(x)        # 10, hola, True
+```
+
+* Patró **construcció**: s'inicialitza un resultat buit (`""` o `[]`) **abans** del `for` i a cada
+  volta s'hi afegeix un element, transformat o no.
 
 ```python
 text = "Python"
 majuscules = ""
 for c in text:
-    majuscules = majuscules + c.upper()
+    majuscules += c.upper()
 print(majuscules)   # PYTHON
+
+paraules = ["sol", "cotxe", "mar"]
+longituds = []
+for p in paraules:
+    longituds.append(len(p))
+print(longituds)    # [3, 5, 3]
 ```
 
-* Patró **filtratge/transformació**: construir un nou resultat (string o llista buida) i anar-hi afegint elements que compleixen (o transformant) els originals.
+* Patró **filtratge**: com la construcció, però només s'afegeixen els elements que compleixen una
+  condició.
 
 ```python
 paraules = ["sol", "cotxe", "mar", "casa"]
@@ -231,23 +244,40 @@ llargues = []
 for p in paraules:
     if len(p) > 3:
         llargues.append(p)
-print(llargues)   # ['cotxe', 'casa']
+print(llargues)     # ['cotxe', 'casa']
 ```
 
-* Els **strings són immutables**: `text[0] = "p"` dona `TypeError`. Per "modificar" un string cal construir-ne un de nou (com a l'exemple de `majuscules` amunt), concatenant amb `+` o amb `.join()`.
-* `"".join(llista)` uneix els elements d'una llista de strings en un sol string, sense necessitat de bucle manual — és el patró contrari a recórrer caràcter a caràcter.
-* Diferència clau que confon a l'examen: `for c in "abc"` itera sobre **caràcters**, mentre que `for x in [1,2,3]` itera sobre els **elements** de la llista (que poden ser de qualsevol tipus, fins i tot altres llistes).
-
-### Exemples addicionals
+* L'**ordre** de la concatenació importa: `resultat + c` afegeix al final; `c + resultat` afegeix al
+  davant, i per tant **inverteix** el text.
 
 ```python
-# Cas normal: transformar una llista de strings en una llista d'un altre tipus (int)
-paraules = ["sol", "cotxe", "mar"]
-longituds = []
-for p in paraules:
-    longituds.append(len(p))
-print(longituds)   # [3, 5, 3]
+invers = ""
+for c in "gat":
+    invers = c + invers     # "g" -> "ag" -> "tag"
+print(invers)               # tag  (el mateix que "gat"[::-1])
 ```
+
+* Recórrer per **posició** amb `range(len(...))`: quan cal saber l'índex de cada element, no només
+  el seu valor.
+
+```python
+text = "Python"
+for i in range(len(text)):
+    print(i, text[i])       # 0 P, 1 y, 2 t, 3 h, 4 o, 5 n
+```
+
+Detalls importants:
+
+* Els **strings són immutables**: `text[0] = "p"` dona `TypeError`. Per "canviar-ne" un caràcter
+  cal construir-ne un de nou: `"p" + text[1:]`.
+* Les **llistes sí que són mutables**: `llista[0] = 5` funciona.
+* `"sep".join(llista)` uneix una llista de strings en un sol string: és el pas contrari a recórrer
+  un string caràcter a caràcter. Tots els elements han de ser strings (`"".join([1, 2])` dona
+  `TypeError`).
+* Si el resultat buit s'inicialitza **dins** del `for` en lloc d'abans, es torna a buidar a cada
+  volta i al final només hi queda l'últim element.
+
+### Exemples addicionals
 
 ```python
 # Cas límit: recórrer un string buit -> el cos del for no s'executa mai
@@ -258,14 +288,34 @@ print(compte)   # 0
 ```
 
 ```python
-# Error típic: intentar "modificar" un string per índex (els strings són immutables)
+# Error típic: modificar un string per índex
 text = "gat"
-text[0] = "m"
-# TypeError: 'str' object does not support item assignment
+text[0] = "m"   # TypeError: 'str' object does not support item assignment
+text = "m" + text[1:]
+print(text)     # mat
 ```
 
 ```python
-# .join() és el patró invers a recórrer caràcter a caràcter: uneix una llista en un string
+# Error típic: inicialitzar el resultat dins del bucle
+for c in "hola":
+    resultat = ""
+    resultat += c.upper()
+print(resultat)   # A  (només l'última lletra)
+```
+
+```python
+# Construcció amb range(len()): només els caràcters de les posicions parelles
+text = "Programa"
+parells = ""
+for i in range(len(text)):
+    if i % 2 == 0:
+        parells += text[i]
+print(parells)          # Porm
+print(text[::2])        # Porm  (el mateix amb slicing)
+```
+
+```python
+# .join() amb diferents separadors
 lletres = ["p", "y", "t", "h", "o", "n"]
 print("".join(lletres))    # python
 print("-".join(lletres))   # p-y-t-h-o-n
@@ -273,10 +323,12 @@ print("-".join(lletres))   # p-y-t-h-o-n
 
 ---
 
-## Sessió S18 — for III: break, continue i bucles for niuats (11/01/2027)
+## Sessió S17 — for IV: break, continue, pass i bucles niuats (04/01/2027)
 
-* `break` **atura completament** el bucle (surt immediatament, ni acaba la volta actual del cos que queda per sota ni fa cap volta més).
-* `continue` **salta només la resta del cos** d'aquesta volta i passa directament a la següent iteració (no atura el bucle).
+* `break` **atura completament** el bucle: surt immediatament, sense acabar la volta actual ni fer
+  cap volta més.
+* `continue` **salta només la resta del cos** d'aquesta volta i passa a la següent iteració. El
+  bucle no s'atura.
 
 ```python
 for n in range(1, 6):
@@ -290,8 +342,36 @@ for n in range(1, 6):
 # 4
 ```
 
-* Explicació línia a línia (típic exercici PE1): amb `n=3`, el `continue` fa saltar el `print(n)` d'aquella volta (per això no surt el 3); amb `n=5`, el `break` para el bucle abans d'arribar al `print` (per això tampoc surt el 5, ni res després).
-* **Bucles niuats**: un `for` dins d'un altre `for`. El bucle intern fa **totes** les seves voltes per cada volta del bucle extern.
+Amb `n = 3`, el `continue` salta el `print` d'aquella volta (per això no surt el 3). Amb `n = 5`, el
+`break` para el bucle abans d'arribar al `print` (per això tampoc surt el 5).
+
+* `pass` **no fa res**. Serveix per escriure un bloc que Python exigeix però que encara no té
+  contingut (un `if`, un `for`, i més endavant una funció). Sense `pass`, un bloc buit dona
+  `IndentationError`.
+
+```python
+for n in [1, -2, 3]:
+    if n < 0:
+        pass          # pendent: decidir què fem amb els negatius
+    print(n)
+# 1
+# -2
+# 3
+```
+
+* Diferència clau entre `pass` i `continue`: `pass` no salta res, el codi que hi ha a sota s'executa
+  igualment (per això surt el `-2`). Amb `continue` en lloc de `pass`, el `-2` **no** sortiria.
+* **Condicions compostes** dins del bucle: es poden combinar amb `and`, `or` i `not`, igual que en
+  qualsevol `if`.
+
+```python
+for n in range(1, 16):
+    if n % 3 == 0 and n % 2 != 0:
+        print(n)      # 3, 9, 15 (múltiples de 3 i senars)
+```
+
+* **Bucles niuats**: un `for` dins d'un altre `for`. El bucle intern fa **totes** les seves voltes
+  per cada volta del bucle extern.
 
 ```python
 for i in range(2):
@@ -304,9 +384,16 @@ for i in range(2):
 # 1 1
 # 1 2
 ```
+
 Total de voltes del bucle intern: 2 × 3 = 6.
 
-* `break` (o `continue`) dins d'un bucle niuat **només afecta el bucle més intern** en el qual es troba escrit; el bucle extern continua normalment. És un dels punts on més s'equivoca l'alumnat i on el PE1 insisteix molt.
+* `break` i `continue` dins d'un bucle niuat **només afecten el bucle més intern** on estan escrits;
+  el bucle extern continua normalment.
+
+* **Depurar bucles niuats amb VSCode.** Quan un `break` o un `continue` no fa el que esperes, posa
+  un breakpoint dins del bucle intern i fes **Step Over** (F10) línia a línia. Afegeix `i` i `j` al
+  panell **Watch**: veuràs exactament a quina combinació es talla el bucle i que el `break` només
+  surt del bucle intern. Vegeu `GUIES/Com_Debugar_amb_VSCode.md`.
 
 ### Exemples addicionals
 
@@ -336,20 +423,23 @@ for i in range(2):
 ```
 
 ```python
-# Cas límit: bucle sense cap "if" que es compleixi mai -> continue no afecta res
-for n in range(4):
-    if n == 99:
-        continue
+# Error típic: un bloc buit sense pass
+for n in range(3):
+    if n == 1:
     print(n)
-# 0
-# 1
-# 2
-# 3
+# IndentationError: expected an indented block after 'if' statement
 ```
 
 ```python
-# Error típic: creure que UN "break" atura els dos bucles niuats
-# (per aturar-los tots dos cal una bandera addicional, com aquí)
+# pass com a cos d'un bucle: el bucle fa les voltes però no fa res
+for n in range(1000):
+    pass
+print(n)   # 999  (la variable del for es queda amb l'últim valor)
+```
+
+```python
+# Error típic: creure que UN break atura els dos bucles niuats
+# Per aturar-los tots dos cal una bandera
 trobat = False
 for i in range(3):
     for j in range(3):
@@ -363,105 +453,448 @@ print(i, j)   # 1 1
 
 ---
 
-## Sessió S19 — Problemes I: exercicis integradors for + condicionals (18/01/2027)
+## Sessió S18 — Funcions I: def, return, paràmetres i signatures de crida (11/01/2027)
 
-* Sessió de consolidació: no hi ha concepte nou, es combinen `for`, `range()`, acumuladors, `if`/`elif`/`else` (RA2) i `break`/`continue` en problemes de diverses línies, tal com apareixen a l'examen real (fragments de 8-12 línies).
-* Exemple de "lectura de codi" típica del PE1, combinant tot el vist fins ara:
+* Una **funció** és un bloc de codi amb nom que es pot executar (cridar) tantes vegades com calgui.
+  Es defineix amb `def`, el nom, els **paràmetres** entre parèntesis i dos punts. El cos va sagnat.
 
 ```python
-total = 0
-for i in range(1, 10):
-    if i % 2 == 0:
-        continue
-    if i > 7:
-        break
-    total += i
-print(total)
-```
-Traça: `i` recorre 1..9. Parells (`continue`): 2,4,6,8 es salten. Quan `i=9` (imparell) es compleix `i>7` → `break` abans de sumar. Es sumen només 1+3+5+7 = **16**.
+def saluda(nom):
+    print("Hola,", nom)
 
-* Tècnica recomanada per al PE1: fer una **taula de traça** a mà (columnes: `i`, condicions que es compleixen, valor acumulat) quan el fragment té més de 4-5 línies dins el bucle — evita errors per "llegir per sobre".
-* Repàs ràpid d'errors freqüents: oblidar inicialitzar l'acumulador; confondre `break` amb `continue`; oblidar que `range(stop)` no inclou `stop`; oblidar que `/` sempre retorna `float`.
+saluda("Anna")    # Hola, Anna
+saluda("Pau")     # Hola, Pau
+```
+
+* Definir una funció **no l'executa**: el cos només s'executa quan es crida. Una funció s'ha de
+  definir **abans** de cridar-la; si es crida abans, dona `NameError`.
+* Els **paràmetres** són els noms de la definició (`nom`); els **arguments** són els valors que es
+  passen en cridar-la (`"Anna"`).
+* `return` **retorna un valor** a qui ha cridat la funció i **acaba la funció** en aquell moment:
+  el que hi ha després d'un `return` executat ja no s'executa.
+
+```python
+def area_rectangle(base, altura):
+    return base * altura
+
+a = area_rectangle(4, 3)
+print(a)                       # 12
+print(area_rectangle(2, 5) + 1)  # 11  (el valor retornat es pot fer servir en una expressió)
+```
+
+* **`print` no és `return`**: `print` mostra un valor per pantalla; `return` el torna perquè es pugui
+  guardar o fer-lo servir. Una funció sense `return` (o amb `return` sol) retorna **`None`**.
+
+```python
+def doble_print(x):
+    print(x * 2)
+
+def doble_return(x):
+    return x * 2
+
+r1 = doble_print(5)     # mostra 10
+r2 = doble_return(5)    # no mostra res
+print(r1, r2)           # None 10
+```
+
+* **Funcions amb bucles**: és el cas més habitual. El `return` va **després** del `for` (al nivell
+  de sagnat de la funció), no a dins.
+
+```python
+def suma_llista(numeros):
+    total = 0
+    for n in numeros:
+        total += n
+    return total
+
+print(suma_llista([3, 5, 2]))   # 10
+```
+
+* **Signatures de crida.** Els arguments es poden passar de dues maneres:
+  * **Posicionals**: per ordre, el primer argument va al primer paràmetre, etc.
+  * **Per nom** (*keyword arguments*): `nom_parametre=valor`. Aleshores l'ordre no importa.
+
+```python
+def preu_final(preu, descompte):
+    return preu - preu * descompte / 100
+
+print(preu_final(50, 10))                    # 45.0  (posicionals)
+print(preu_final(preu=50, descompte=10))     # 45.0  (per nom)
+print(preu_final(descompte=10, preu=50))     # 45.0  (per nom, en un altre ordre)
+print(preu_final(50, descompte=10))          # 45.0  (barrejats: primer els posicionals)
+```
+
+Detalls importants:
+
+* Si es barregen, els **posicionals han d'anar primer**: `preu_final(descompte=10, 50)` dona
+  `SyntaxError: positional argument follows keyword argument`.
+* El nombre d'arguments ha de coincidir amb el de paràmetres: `preu_final(50)` dona `TypeError`
+  (falta un argument) i `preu_final(50, 10, 5)` també (en sobra un).
+* Les variables creades dins d'una funció (incloent-hi els paràmetres) són **locals**: només existeixen
+  mentre la funció s'executa. Fora de la funció donen `NameError`.
+
+* **Depurar funcions amb VSCode.** Amb un breakpoint a la línia que **crida** la funció, **Step
+  Into** (F11) entra dins de la funció i el panell **Variables** mostra quin valor ha rebut cada
+  paràmetre (molt útil per detectar arguments posicionals en l'ordre equivocat). **Step Out**
+  (Maj+F11) acaba la funció i torna a la línia que l'ha cridat, on es pot veure el valor retornat.
+  Vegeu `GUIES/Com_Debugar_amb_VSCode.md`.
 
 ### Exemples addicionals
 
 ```python
-# Problema 2: construir una llista amb els múltiples de 3
-resultat = []
-for n in range(1, 8):
-    if n % 3 == 0:
-        resultat.append(n)
-print(resultat)   # [3, 6]
+# return acaba la funció: el print no s'executa mai
+def prova():
+    return 1
+    print("mai")
+
+print(prova())   # 1
 ```
 
 ```python
-# Problema 3: trobar el primer element que compleix una condició
-primer_parell = None
-for n in [7, 9, 4, 11, 2]:
-    if n % 2 == 0:
-        primer_parell = n
-        break
-print(primer_parell)   # 4
+# Una funció pot tenir diversos return; només se n'executa un
+def signe(n):
+    if n > 0:
+        return "positiu"
+    elif n < 0:
+        return "negatiu"
+    return "zero"
+
+print(signe(5), signe(-2), signe(0))   # positiu negatiu zero
 ```
 
 ```python
-# Cas límit: si cap element compleix la condició, la variable manté el valor inicial
-primer_negatiu = None
-for n in [3, 5, 8, 1]:
-    if n < 0:
-        primer_negatiu = n
-        break
-print(primer_negatiu)   # None
+# Error típic: return dins del for -> retorna a la primera volta
+def suma_malament(numeros):
+    total = 0
+    for n in numeros:
+        total += n
+        return total
+
+print(suma_malament([3, 5, 2]))   # 3
+```
+
+```python
+# Error típic: cridar amb un nombre d'arguments incorrecte
+def area_rectangle(base, altura):
+    return base * altura
+
+area_rectangle(4)
+# TypeError: area_rectangle() missing 1 required positional argument: 'altura'
+```
+
+```python
+# Les variables locals no existeixen fora de la funció
+def calcula():
+    resultat = 42
+    return resultat
+
+calcula()
+print(resultat)   # NameError: name 'resultat' is not defined
+```
+
+```python
+# Una funció sense paràmetres també porta parèntesis, tant en la definició com en la crida
+def linia():
+    print("----------")
+
+linia()   # ----------
+linia     # no fa res: sense parèntesis no es crida la funció
 ```
 
 ---
 
-## Sessió S20 — Problemes II: exercicis integradors for + strings (25/01/2027)
+## Sessió S19 — Funcions II: valors per defecte, pass, comentaris i docstrings (18/01/2027)
 
-* Continuació de la consolidació, centrada ara en combinar `for` amb strings: comptar vocals, invertir un string, comprovar palíndroms, comptar ocurrències d'un caràcter.
+* **Valors per defecte**: un paràmetre pot tenir un valor que s'utilitza si en la crida no se li
+  passa cap argument. S'escriu `parametre=valor` a la definició.
 
 ```python
-paraula = "programar"
-vocals = "aeiou"
-compte = 0
-for lletra in paraula:
-    if lletra in vocals:
-        compte += 1
-print(compte)   # 3  (o, a, a)
+def saluda(nom, salutacio="Hola"):
+    print(salutacio + ", " + nom)
+
+saluda("Anna")                       # Hola, Anna
+saluda("Pau", "Bon dia")             # Bon dia, Pau
+saluda("Joan", salutacio="Adéu")     # Adéu, Joan
 ```
 
-* Mètode `.count()` d'un string fa directament el que sovint es fa "a mà" amb un `for`+comptador: `paraula.count("a")` retorna `3` sense necessitat de bucle. Cal reconèixer quan un fragment amb `for` és equivalent a un mètode integrat més curt (pregunta molt típica del PE1: "quin d'aquests dos fragments fa el mateix que `.count()`?").
-* Recordatori: `paraula[::-1]` inverteix un string sense `for` (slicing complet amb pas -1); un `for` que recorre `range(len(paraula)-1, -1, -1)` i va concatenant caràcters fa el mateix "a mà" — és un exercici clàssic per practicar `range()` amb `step` negatiu (S14) juntament amb strings.
-* Tanca el bloc de `for`: a partir d'aquí (RA5) el mateix bucle `for` s'aplicarà de manera intensiva sobre llistes com a estructura de dades pròpiament dita.
+* Amb diversos valors per defecte, els arguments per nom permeten **saltar-se'n** algun i canviar
+  només el que interessa:
+
+```python
+def preu_final(preu, descompte=0, iva=21):
+    amb_descompte = preu - preu * descompte / 100
+    return amb_descompte + amb_descompte * iva / 100
+
+print(preu_final(100))            # 121.0  (descompte 0, IVA 21)
+print(preu_final(100, 10))        # 108.9  (descompte 10, IVA 21)
+print(preu_final(100, iva=10))    # 110.0  (descompte 0, IVA 10)
+```
+
+* Els paràmetres **amb** valor per defecte han d'anar **després** dels que no en tenen:
+  `def f(a=1, b):` dona `SyntaxError` (`parameter without a default follows parameter with a default`;
+  en versions de Python anteriors a la 3.12, `non-default argument follows default argument`).
+* **`pass` en funcions**: una funció ha de tenir com a mínim una instrucció al cos. `pass` permet
+  definir-la abans d'escriure-la (per exemple, per fer l'esquelet d'un programa). Una funció amb
+  només `pass` retorna `None`.
+
+```python
+def mitjana(notes):
+    pass          # pendent d'implementar
+
+print(mitjana([5, 7]))   # None
+```
+
+* **Comentaris**: comencen amb `#` i Python els ignora fins al final de la línia. Poden anar en una
+  línia sola o al final d'una instrucció. Serveixen per explicar el **perquè** d'una part del codi,
+  no per repetir el que ja diu el codi.
+
+```python
+# Calculem l'IVA per separat perquè el tiquet el mostra en una línia pròpia
+iva = preu * 21 / 100   # 21 %: tipus general
+```
+
+* **Docstrings**: un string entre triples cometes (`"""..."""`) escrit com a **primera instrucció**
+  del cos d'una funció. Documenta què fa la funció, què rep i què retorna. A diferència d'un
+  comentari, **no s'ignora**: queda guardat a la funció i es pot consultar amb `help()` o amb
+  l'atribut `__doc__`.
+
+```python
+def area_rectangle(base, altura):
+    """Retorna l'àrea d'un rectangle.
+
+    base: amplada del rectangle.
+    altura: alçada del rectangle.
+    """
+    return base * altura
+
+print(area_rectangle.__doc__)   # mostra el docstring
+help(area_rectangle)            # mostra la signatura i el docstring
+```
+
+Detalls importants:
+
+* El docstring ha de ser la **primera** instrucció de la funció. Si hi ha codi abans, l'string ja no
+  és un docstring i `__doc__` val `None`.
+* La primera línia del docstring és un resum breu; si cal més explicació, es deixa una línia en
+  blanc i es continua.
+* El sagnat forma part de la sintaxi: el docstring, el `pass` i la resta del cos han d'estar sagnats
+  al mateix nivell. A la RA7 es veurà com generar documentació de tot un fitxer amb `pydoc` a partir
+  dels docstrings.
 
 ### Exemples addicionals
 
 ```python
-# Comprovar si un string és un palíndrom, fent servir slicing (S14/S17)
-paraula = "radar"
-invertida = paraula[::-1]
-print(paraula == invertida)   # True
+# Un valor per defecte es pot substituir per posició o per nom
+def potencia(base, exponent=2):
+    return base ** exponent
+
+print(potencia(5))               # 25
+print(potencia(2, 3))            # 8
+print(potencia(exponent=3, base=2))  # 8
 ```
 
 ```python
-# Cas límit: comptar un caràcter que no apareix mai al string
-paraula = "python"
-print(paraula.count("z"))   # 0
+# Error típic: paràmetre sense valor per defecte després d'un que en té
+def f(a=1, b):
+    return a + b
+# SyntaxError: parameter without a default follows parameter with a default
 ```
 
 ```python
-# Error típic: no tenir en compte les majúscules/minúscules en comparar caràcters
-paraula = "Elefant"
-vocals = "aeiou"
+# Esquelet d'un programa amb pass: s'executa sense errors abans d'implementar res
+def llegeix_notes():
+    """Demana les notes a l'usuari i les retorna en una llista."""
+    pass
+
+def mostra_informe(notes):
+    """Imprimeix la mitjana i el nombre d'aprovats."""
+    pass
+
+notes = llegeix_notes()
+mostra_informe(notes)   # no fa res, però tampoc no dona error
+```
+
+```python
+# Una funció amb docstring i sense cap instrucció més també és vàlida (el docstring ja és una instrucció)
+def pendent():
+    """Encara per fer."""
+
+print(pendent())   # None
+```
+
+```python
+# Si el string no és la primera instrucció, no és un docstring
+def malament(x):
+    x = x + 1
+    """Això no és un docstring."""
+    return x
+
+print(malament.__doc__)   # None
+```
+
+```python
+# Compte amb les llistes com a valor per defecte: la llista es crea UN sol cop i es comparteix
+def afegeix(element, llista=[]):
+    llista.append(element)
+    return llista
+
+print(afegeix(1))   # [1]
+print(afegeix(2))   # [1, 2]  (no [2]: és la mateixa llista de la crida anterior)
+# Solució habitual: llista=None i, a dins, "if llista is None: llista = []"
+```
+
+---
+
+## Sessió S20 — Problemes integradors: for + funcions + strings (25/01/2027)
+
+Sessió de consolidació: no hi ha cap concepte nou. Es combinen els patrons de recorregut (S15-S16),
+`break`/`continue` (S17) i les funcions (S18-S19) per resoldre problemes de diverses línies, i es
+practica **llegir** codi d'aquest tipus, que és el que demana l'examen.
+
+* **Dividir el problema en funcions petites.** Cada funció fa una sola cosa i fa servir un sol patró.
+  Les funcions es poden cridar des d'altres funcions.
+
+```python
+def es_vocal(c):
+    """Retorna True si c és una vocal (majúscula o minúscula)."""
+    return c.lower() in "aeiou"
+
+def compta_vocals(text):
+    """Retorna quantes vocals té text."""
+    compte = 0
+    for c in text:
+        if es_vocal(c):
+            compte += 1
+    return compte
+
+print(compta_vocals("Programar"))   # 3
+```
+
+* Cada funció es pot **provar per separat** abans de fer-la servir en una altra:
+  `print(es_vocal("E"), es_vocal("x"))` → `True False`.
+* **Retornar a mig bucle.** Per trobar el primer element que compleix una condició, el `return`
+  dins del `for` és correcte (a diferència del bug de la S18), perquè l'objectiu és sortir en
+  trobar-lo. El `return` final, després del `for`, cobreix el cas que no se'n trobi cap.
+
+```python
+def primer_parell(numeros):
+    """Retorna el primer número parell de la llista, o None si no n'hi ha cap."""
+    for n in numeros:
+        if n % 2 == 0:
+            return n
+    return None
+
+print(primer_parell([7, 9, 4, 11, 2]))   # 4
+print(primer_parell([3, 5]))             # None
+```
+
+* **for + strings amb paraules.** `.split()` separa una frase en una llista de paraules; recorrent-la
+  es poden comptar o filtrar paraules senceres.
+
+```python
+def compta_paraula(frase, paraula):
+    """Retorna quantes vegades apareix paraula, com a paraula sencera, dins de frase."""
+    compte = 0
+    for p in frase.split():
+        if p == paraula:
+            compte += 1
+    return compte
+
+frase = "el sol i la solitud"
+print(compta_paraula(frase, "sol"))   # 1
+print(frase.count("sol"))             # 2  (.count també troba el "sol" de "solitud")
+```
+
+* **Taula de traça.** Quan un fragment té més de 4 o 5 línies dins del bucle, cal fer una taula a mà
+  amb una columna per a cada variable i una fila per volta. Exemple:
+
+```python
+def suma_senars_fins(numeros, limit):
+    total = 0
+    for n in numeros:
+        if n % 2 == 0:
+            continue
+        if n > limit:
+            break
+        total += n
+    return total
+
+print(suma_senars_fins([1, 2, 3, 4, 5, 9, 7], 6))   # 9
+```
+
+| `n` | `n % 2 == 0` | `n > limit` | Què passa | `total` |
+|---|---|---|---|---|
+| 1 | No | No | suma | 1 |
+| 2 | Sí | — | `continue` | 1 |
+| 3 | No | No | suma | 4 |
+| 4 | Sí | — | `continue` | 4 |
+| 5 | No | No | suma | 9 |
+| 9 | No | Sí | `break` | 9 |
+
+El 7 no es processa mai: el `break` ja ha acabat el bucle.
+
+* **Errors freqüents** de tot el RA4, per revisar abans de l'examen:
+  * acumulador sense inicialitzar o inicialitzat dins del bucle;
+  * màxim o mínim inicialitzats a `0` en lloc del primer element;
+  * confondre `break`, `continue` i `pass`;
+  * `range(stop)` no inclou `stop`;
+  * `return` dins del `for` quan s'havia de recórrer tota la llista;
+  * fer `print` en una funció que hauria de fer `return` (la crida retorna `None`);
+  * passar arguments posicionals en un ordre diferent del de la definició.
+
+### Exemples addicionals
+
+```python
+# Funció que fa servir una altra funció: palíndrom ignorant majúscules i espais
+def inverteix(text):
+    """Retorna text invertit."""
+    resultat = ""
+    for c in text:
+        resultat = c + resultat
+    return resultat
+
+def es_palindrom(text):
+    """Retorna True si text es llegeix igual en tots dos sentits (sense espais ni majúscules)."""
+    net = text.lower().replace(" ", "")
+    return net == inverteix(net)
+
+print(es_palindrom("radar"), es_palindrom("Anita lava la tina"), es_palindrom("Python"))
+# True True False
+```
+
+```python
+# Construir una llista amb una funció i un valor per defecte
+def multiples(fins, de=3):
+    """Retorna la llista dels múltiples de 'de' entre 1 i fins (inclòs)."""
+    resultat = []
+    for n in range(1, fins + 1):
+        if n % de == 0:
+            resultat.append(n)
+    return resultat
+
+print(multiples(10))         # [3, 6, 9]
+print(multiples(10, de=4))   # [4, 8]
+```
+
+```python
+# Paraula més llarga d'una frase: patró màxim aplicat a paraules
+def paraula_mes_llarga(frase):
+    """Retorna la paraula més llarga de frase (la primera, si n'hi ha d'empatades)."""
+    paraules = frase.split()
+    millor = paraules[0]
+    for p in paraules:
+        if len(p) > len(millor):
+            millor = p
+    return millor
+
+print(paraula_mes_llarga("el bucle for recorre seqüències"))   # seqüències
+```
+
+```python
+# Error típic: no tenir en compte les majúscules en comparar caràcters
 compte = 0
-for lletra in paraula:
-    if lletra in vocals:
+for lletra in "Elefant":
+    if lletra in "aeiou":
         compte += 1
-print(compte)   # 2  ("E" NO compta perquè és majúscula i "aeiou" només té minúscules; només compten "e" i "a"
-```
-
-```python
-# .count() fa en una línia el mateix que el for+comptador de dalt
-paraula = "banana"
-print(paraula.count("a"))   # 3
+print(compte)   # 2  (la "E" majúscula no compta; amb lletra.lower() en dona 3)
 ```

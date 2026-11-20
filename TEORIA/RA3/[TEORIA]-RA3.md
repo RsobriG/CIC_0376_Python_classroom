@@ -1,6 +1,6 @@
 # TEORIA — RA3. Aplica bucles `while` per repetir instruccions de manera controlada
 
-Objectiu general: entendre com Python repeteix instruccions mentre es compleix una condició, i saber
+**Objectiu general**: entendre com Python repeteix instruccions mentre es compleix una condició, i saber
 llegir/predir l'execució d'un bucle `while` (nombre de voltes, valor final de les variables, si arriba
 a aturar-se o no).
 
@@ -218,6 +218,31 @@ while i < 3:
 ```
 
 * `while` amb condicions compostes (`and`/`or`) també és habitual: `while intents < 3 and not trobat:`.
+
+* **`pass`** (objectiu 2.2.5 de Certiport): una instrucció que **no fa res**. Python exigeix que
+  cada bloc (`while`, `if`, `elif`, `else`) tingui com a mínim una instrucció; `pass` permet deixar
+  un bloc **pendent d'escriure** sense que el programa doni `IndentationError`. A la S17 (RA4) es
+  tornarà a veure amb `for` i a la S19 dins de funcions.
+
+```python
+opcio = ""
+while opcio != "s":
+    opcio = input("Opció (a/b/s): ")
+    if opcio == "a":
+        pass            # pendent: aquí anirà l'opció a
+    elif opcio == "b":
+        print("Has triat b")
+print("Fins aviat")
+```
+
+  * Diferència amb `continue`: `pass` no salta res (el codi que hi ha a sota s'executa igualment);
+    `continue` torna directament a la condició del `while`.
+
+* **Depurar un `while` amb VSCode.** Un bucle que no s'atura o que fa una volta de més és un dels
+  casos on el depurador és més útil. Posa un breakpoint dins del cos del bucle i ves fent
+  **Continue** (F5): a cada aturada, el panell **Variables** mostra com canvia la variable de
+  control. Si el bucle fa moltes voltes, fes clic dret al breakpoint i posa-hi una **condició**
+  (p. ex. `i == 50`) perquè només s'aturi a la volta que t'interessa. Vegeu `GUIES/Com_Debugar_amb_VSCode.md`.
 
 ### Exemples addicionals
 

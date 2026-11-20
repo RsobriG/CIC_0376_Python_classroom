@@ -1,5 +1,15 @@
 # Activitat 6.2 — Diccionaris
 
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA6. Utilitza tuples, sets i diccionaris per organitzar dades. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
+
 ## Objectiu
 
 Practicar la creació, accés, modificació i eliminació de claus d'un diccionari, i l'ús de `.get()`

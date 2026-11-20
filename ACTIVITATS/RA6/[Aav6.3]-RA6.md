@@ -1,5 +1,15 @@
 # Activitat 6.3 — Recorreguts de diccionaris
 
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA6. Utilitza tuples, sets i diccionaris per organitzar dades. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Nota de 0 a 100 |
+| **Modalitat** | Individual |
+
 ## Objectiu
 
 Practicar el recorregut de diccionaris amb `for` fent servir `.keys()`, `.values()` i `.items()`, i
@@ -7,7 +17,7 @@ treballar amb un diccionari niuat senzill.
 
 ## Avaluació
 
-Aquesta activitat s'avalua amb APTE / NO APTE.
+Aquesta activitat s'avalua **sobre 100**. Els punts de cada apartat són entre parèntesis.
 
 ## Enunciat
 
@@ -22,14 +32,14 @@ estoc = {
 }
 ```
 
-1. Recorre `estoc` amb un `for` senzill (sense `.keys()` ni `.items()`) i imprimeix cada nom de
+1. **(10 punts)** Recorre `estoc` amb un `for` senzill (sense `.keys()` ni `.items()`) i imprimeix cada nom de
    producte.
-2. Recorre `estoc.values()` i suma tots els valors en una variable `total_unitats`; imprimeix el total.
-3. Recorre `estoc.items()` i imprimeix una línia per producte amb el format `"{producte}: {unitats}
+2. **(10 punts)** Recorre `estoc.values()` i suma tots els valors en una variable `total_unitats`; imprimeix el total.
+3. **(10 punts)** Recorre `estoc.items()` i imprimeix una línia per producte amb el format `"{producte}: {unitats}
    unitats"`.
-4. Utilitzant el mateix recorregut amb `.items()`, imprimeix únicament els productes que tenen
+4. **(10 punts)** Utilitzant el mateix recorregut amb `.items()`, imprimeix únicament els productes que tenen
    `estoc == 0` (productes exhaurits).
-5. Ara es dona aquest diccionari niuat amb dades de tres alumnes:
+5. **(20 punts)** Ara es dona aquest diccionari niuat amb dades de tres alumnes:
 
 ```python
 alumnes = {
@@ -41,11 +51,14 @@ alumnes = {
 
    Recorre `alumnes.items()` i, per a cada alumne, imprimeix el nom i la mitjana de les seves notes
    (fes servir `sum()` i `len()` sobre la llista `"notes"`).
+6. **(20 punts)** Torna a fer l'exercici 3 fent servir el mètode `.format()` en lloc d'una f-string, amb els noms de
+   producte alineats a l'esquerra en 12 caràcters (`{:<12}`). Després, torna a fer l'exercici 5
+   mostrant la mitjana amb **2 decimals**, primer amb `.format()` i després amb una f-string.
 
-## Depuració amb VSCode
+## Depuració amb VSCode (15 punts)
 
-El següent codi hauria d'imprimir quants productes de `estoc` estan exhaurits (`0` unitats), però
-sempre dona `0` encara que n'hi ha un:
+El següent codi hauria d'imprimir quants productes de `estoc` estan exhaurits (`0` unitats; n'hi ha
+un), però no funciona:
 
 ```python
 estoc = {"teclat": 12, "ratolí": 30, "monitor": 5, "auriculars": 0}
@@ -66,8 +79,8 @@ print("Productes exhaurits:", exhaurits)
 4. Corregeix el codi i comprova que ara el resultat és `1`.
 5. Explica en 2-3 línies la causa del bug.
 
-## Com entregar-ho
+## Com entregar-ho (5 punts)
 
-Un fitxer `.py` amb els 5 exercicis i un segon fitxer `.py` amb el codi corregit de la part de
+Un fitxer `.py` amb els 6 exercicis i un segon fitxer `.py` amb el codi corregit de la part de
 depuració, més una captura de pantalla de la consola de depuració de VSCode mostrant l'error abans de
 corregir-lo.

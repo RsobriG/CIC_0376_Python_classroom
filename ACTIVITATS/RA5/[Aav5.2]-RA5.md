@@ -1,5 +1,15 @@
 # Activitat 5.2 — Mètodes de llistes i còpia vs referència
 
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA5. Utilitza llistes per emmagatzemar i processar col·leccions de dades. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
+
 ## Objectiu
 
 Practicar els mètodes principals de les llistes i entendre la diferència entre còpia per referència
@@ -23,6 +33,8 @@ Crea un fitxer `activitat_5_2.py`:
 7. Escriu `x = cistella.sort()` i imprimeix `x`. Explica en un comentari per què val el que val.
 8. Crea `a = [5, 3, 1]`, fes `b = a` i `c = a.copy()`. Modifica `b` amb `.append(9)`. Imprimeix
    `a`, `b` i `c` i explica per escrit per què `a` ha canviat però `c` no.
+9. Fes `d = a.copy()` i imprimeix el resultat de `a == d`, `a is d`, `a is b` i `a is not c`.
+   Explica en un comentari per què `a == d` i `a is d` donen resultats diferents.
 
 ## Depuració amb VSCode
 
@@ -50,5 +62,5 @@ print("Modificats:", modificats)
 
 ## Com entregar-ho
 
-Un fitxer `.py` amb els 8 exercicis, el fitxer `bug_5_2.py` corregit, l'explicació, i una captura de
+Un fitxer `.py` amb els 9 exercicis, el fitxer `bug_5_2.py` corregit, l'explicació, i una captura de
 pantalla del depurador mostrant les dues variables durant l'execució.

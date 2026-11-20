@@ -1,8 +1,18 @@
-# Activitat 7.3 — Escriptura de fitxers i gestió d'errors
+# Activitat 7.3 — Errors i excepcions: try, except, else, finally, raise i sys.argv
+
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA7. Utilitza mòduls de la llibreria estàndard, treballa amb fitxers, gestiona errors, prova el codi i es prepara per a la certificació IT Specialist – Python de Certiport. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
 
 ## Objectiu
 
-Escriure i afegir contingut a fitxers de text, i protegir un programa amb `try`/`except`/`else`/`finally`.
+Classificar errors de sintaxi, d'execució i de lògica, gestionar excepcions amb `try`/`except`/`else`/`finally`, llançar-ne amb `raise` i fer un programa que rebi dades per la línia de comandes amb `sys.argv`.
 
 ## Avaluació
 
@@ -10,35 +20,78 @@ Aquesta activitat s'avalua amb APTE / NO APTE.
 
 ## Enunciat
 
-1. Escriu un programa que demani per teclat (`input()`) el nom i la nota de 3 alumnes (un a un) i els vagi escrivint, un per línia amb el format `nom,nota`, a un fitxer `nous_alumnes.txt` obert en mode `'w'`.
-2. Executa el programa una segona vegada amb 2 alumnes diferents, però ara obrint el fitxer en mode `'a'`. Comprova que el fitxer final té 5 línies (les 3 primeres no s'han perdut).
-3. Torna a executar-lo una tercera vegada, ara en mode `'w'` altre cop, i explica per escrit (1-2 línies) què ha passat amb el contingut anterior del fitxer.
-4. Embolcalla la conversió de la nota (`float(...)`) dins un `try`/`except ValueError` que, si l'usuari escriu una nota no numèrica, mostri `"Nota no vàlida, es descarta aquest alumne"` i continuï demanant el següent, sense aturar el programa.
-5. Afegeix un bloc `finally` que imprimeixi sempre `"Procés d'entrada de dades finalitzat"`, independentment de si hi ha hagut algun error o no.
-6. Prova el programa introduint una nota com `"set"` (paraula, no número) per comprovar que el `except` la captura correctament.
+1. **Classificar errors.** Per a cada fragment, escriu en un comentari si és un error de **sintaxi**, d'**execució** o de **lògica**, i, si és d'execució, quina excepció dona. Comprova-ho executant-los un a un.
+
+   ```python
+   # a)
+   notes = [7, 5, 9]
+   print(notes[3])
+
+   # b)
+   for n in [7, 5, 9]
+       print(n)
+
+   # c) hauria de comptar els aprovats (>= 5): n'hi ha 3
+   aprovats = 0
+   for n in [7, 5, 9]:
+       if n > 5:
+           aprovats += 1
+   print(aprovats)
+
+   # d)
+   edat = "17"
+   print(edat + 1)
+   ```
+
+2. **Predicció.** **Sense executar-lo**, escriu què imprimeix aquest codi amb `valor = "8"`, `valor = "0"` i `valor = "hola"`. Després comprova-ho.
+
+   ```python
+   try:
+       print("Inici")
+       x = 40 / int(valor)
+   except ValueError:
+       print("No és un número")
+   except ZeroDivisionError:
+       print("Divisió per zero")
+   else:
+       print("Resultat", x)
+   finally:
+       print("Fi")
+   ```
+
+3. **`raise`.** Defineix `valida_nota(nota)`, que llanci `ValueError("La nota ha de ser entre 0 i 10")` si la nota no és entre 0 i 10, i que la retorni si és correcta. Després recorre la llista `[7, 12, 4.5, -1]` i, per a cada nota, crida `valida_nota` dins d'un `try`: si és vàlida, imprimeix-la; si no, imprimeix el missatge de l'excepció amb `except ValueError as e`.
+
+4. **Fitxer que potser no existeix.** Defineix `llegeix_linies(ruta)`, que retorni la llista de línies del fitxer, o una llista buida (`[]`) i el missatge `"No existeix: <ruta>"` si el fitxer no existeix. Fes-ho amb `try`/`except` (no amb `os.path.exists`). Prova-la amb `alumnes.txt` de l'Aav7.2 i amb `no_existeix.txt`.
+
+5. **`sys.argv`.** Crea un programa `divideix.py` que rebi dos números per la línia de comandes i n'imprimeixi la divisió:
+
+   ```
+   $ python divideix.py 10 4
+   10 / 4 = 2.5
+   ```
+
+   El programa no s'ha d'aturar mai amb una excepció. Ha de mostrar un missatge diferent per a cada cas: si falten arguments (`IndexError`), si algun no és un número (`ValueError`) i si el segon és `0` (`ZeroDivisionError`). Amb un `else`, imprimeix el resultat, i amb un `finally`, imprimeix `"Fi del càlcul"`. Executa'l des del terminal amb `10 4`, sense arguments, amb `10 a` i amb `10 0`, i copia els quatre outputs en un comentari.
 
 ## Depuració amb VSCode
 
-El següent codi hauria de gestionar l'error si el fitxer d'alumnes no existeix, però el missatge d'error que dona no és l'esperat (captura un tipus d'excepció equivocat):
+Aquest codi hauria d'imprimir `"Divisió per zero"`, però imprimeix `"Error desconegut"`:
 
 ```python
-def carregar_alumnes(ruta):
+def calcula(a, b):
     try:
-        with open(ruta, "r") as f:
-            return f.readlines()
-    except ValueError:                      # <- aquí hi ha el problema
-        print("El fitxer no existeix")
-        return []
+        return a / b
+    except Exception:
+        print("Error desconegut")
+    except ZeroDivisionError:
+        print("Divisió per zero")
 
-dades = carregar_alumnes("alumnes_que_no_existeix.txt")
-print(dades)
+calcula(10, 0)
 ```
 
-1. Posa un breakpoint a la línia del `except ValueError:`.
-2. Executa amb F5. Com que l'excepció real llançada NO coincideix amb `ValueError`, el depurador s'aturarà mostrant un error no capturat (o el programa fallarà abans de passar pel breakpoint) — observa a la finestra d'excepció/consola quin és el **nom real** de l'excepció.
-3. Corregeix el `except` perquè capturi el tipus d'excepció correcte.
-4. Explica per escrit (2-3 línies) la diferència entre `ValueError` i l'excepció que realment calia capturar aquí.
+1. Al panell **Breakpoints**, activa **Raised Exceptions** i executa amb F5. Quina excepció atura el depurador i a quina línia?
+2. Continua amb **step over** (F10) i observa per quin `except` entra.
+3. Corregeix el bug i explica per escrit (2-3 línies) la causa. És un error de sintaxi, d'execució o de lògica?
 
 ## Com entregar-ho
 
-Els fitxers `.py`, el fitxer `nous_alumnes.txt` resultant, les respostes escrites dels apartats 3 i la de depuració, i una captura de pantalla del missatge d'excepció real vist a VSCode.
+El fitxer `activitat_7_3.py` (exercicis 1-4 amb els comentaris), el fitxer `divideix.py` amb els quatre outputs en un comentari, el codi de depuració corregit, i una captura del depurador aturat per l'opció Raised Exceptions.

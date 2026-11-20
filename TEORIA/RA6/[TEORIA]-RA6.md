@@ -258,6 +258,48 @@ for id_alumne, dades in alumnes.items():
     print(id_alumne, dades["nom"])
 ```
 
+* **Text formatat amb `.format()`** (objectiu 3.2.2 de Certiport). És l'alternativa clàssica a les
+  f-strings (RA1): cada `{}` del text es substitueix, per ordre, pels arguments de `.format()`.
+
+```python
+estoc = {"teclat": 12, "monitor": 5}
+for producte, unitats in estoc.items():
+    print("{}: {} unitats".format(producte, unitats))
+# teclat: 12 unitats
+# monitor: 5 unitats
+```
+
+  * Dins de les claus es pot posar la **posició** de l'argument (`{0}`, `{1}`) o un **nom**:
+
+```python
+print("{1} - {0}".format("a", "b"))                 # b - a
+print("{nom} té {edat} anys".format(nom="Anna", edat=30))   # Anna té 30 anys
+```
+
+  * Darrere de `:` es pot indicar el **format** del valor. Funciona igual a `.format()` i a les
+    f-strings:
+
+| Format | Exemple | Resultat |
+| :---- | :---- | :---- |
+| `.2f` (2 decimals) | `"{:.2f}".format(9.3333)` | `9.33` |
+| `>8` (alineat a la dreta en 8 caràcters) | `"{:>8}".format("pa")` | `      pa` |
+| `<8` (alineat a l'esquerra) | `"{:<8}!".format("pa")` | `pa      !` |
+| `,` (separador de milers) | `"{:,}".format(1234567)` | `1,234,567` |
+
+```python
+mitjana = 28 / 3
+print("Mitjana: {:.2f}".format(mitjana))   # Mitjana: 9.33
+print(f"Mitjana: {mitjana:.2f}")           # Mitjana: 9.33  (el mateix amb f-string)
+```
+
+  * Si hi ha més `{}` que arguments, `.format()` dona `IndexError`.
+
+* **Depurar diccionaris amb VSCode.** Amb diccionaris, els errors més freqüents són un `KeyError`
+  (clau inexistent o mal escrita) i desempaquetar malament un `for`. Posa un breakpoint dins del
+  bucle i desplega el diccionari al panell **Variables**: es veuen totes les claus i valors, també
+  els dels diccionaris niuats. Al panell **Watch** pots afegir expressions com `clau in estoc` per
+  comprovar-les a cada volta. Vegeu `GUIES/Com_Debugar_amb_VSCode.md`.
+
 ### Exemples addicionals
 
 **Cas normal (acumular sobre `.values()`):**

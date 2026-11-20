@@ -1,5 +1,15 @@
 # Activitat 6.1 — Tuples i sets
 
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA6. Utilitza tuples, sets i diccionaris per organitzar dades. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
+
 ## Objectiu
 
 Practicar la creació i ús de tuples (immutabilitat, packing/unpacking) i sets (elements únics,

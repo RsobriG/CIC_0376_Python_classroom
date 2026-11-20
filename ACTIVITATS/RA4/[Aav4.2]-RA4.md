@@ -1,8 +1,18 @@
-# Activitat 4.2 — Sumatoris i comptadors amb for
+# Activitat 4.2 — Sumatoris, comptadors, cerca i validació amb for
+
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA4. Aplica bucles `for` per recórrer seqüències i defineix funcions per resoldre problemes iteratius. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
 
 ## Objectiu
 
-Practicar el patró acumulador (suma, mitjana, comptador condicional) recorrent llistes numèriques amb `for`.
+Practicar els patrons bàsics de recorregut amb `for`: acumulador (suma i mitjana), comptador condicional, màxim i mínim, cerca amb bandera (*flag*) i validació de tots els elements d'una seqüència.
 
 ## Avaluació
 
@@ -10,30 +20,49 @@ Aquesta activitat s'avalua amb APTE / NO APTE.
 
 ## Enunciat
 
-Donada la llista `vendes = [120, 85, 200, 40, 150, 95]` (vendes en euros de 6 dies):
+Fes servir aquestes dades a tots els exercicis:
 
-1. Calcula i imprimeix la suma total de vendes amb un `for`.
-2. Calcula i imprimeix la mitjana de vendes (recorda: la divisió amb `/` sempre retorna `float`).
-3. Compta i imprimeix quants dies s'ha venut més de 100 €.
-4. Calcula, sense fer servir `max()`, el valor més alt de la llista (patró "acumulador amb comparació": guarda el més gran vist fins ara).
-5. Explica en un comentari per què `sum(vendes) / len(vendes)` fa exactament el mateix que l'exercici 2 sense necessitat de `for`.
+```python
+vendes = [120, 85, 200, 40, 150, 95]          # euros venuts cada dia
+inventari = ["cable", "carregador", "auriculars", "funda"]
+edats = [22, 19, 17, 25, 20]
+```
+
+1. **Suma i mitjana.** Calcula amb un `for` (sense `sum()`) la suma total de `vendes` i imprimeix-la. Després calcula i imprimeix la mitjana. En un comentari, digues de quin tipus és la mitjana i per què.
+
+2. **Comptador condicional.** Compta amb un `for` quants dies s'ha venut **més de 100 €** i imprimeix el resultat.
+
+3. **Màxim i mínim.** Calcula amb un sol `for` (sense `max()` ni `min()`) el valor més alt i el més baix de `vendes`.
+   Després, amb `temperatures = [-3, -7, -1, -5]`, calcula el màxim inicialitzant la variable a `0` i torna-ho a fer inicialitzant-la amb `temperatures[0]`. Explica en un comentari per què un dels dos resultats és incorrecte.
+
+4. **Cerca.** Demana a l'usuari un nom de producte amb `input()` i, amb un `for` i una variable booleana, comprova si és a l'`inventari`. Imprimeix `"Trobat"` o `"No trobat"`.
+   Després, fes el mateix sense `for`, amb l'operador `in`, i comprova que dona el mateix resultat.
+
+5. **Validació.** Amb un `for` i una variable `tots_majors`, comprova si **totes** les `edats` són `>= 18`. Al mateix bucle, compta quantes persones són menors de 18. Imprimeix els dos resultats.
+
+6. **Comprovació.** Al final del fitxer, escriu una sola línia de `print` que mostri `sum(vendes)`, `len(vendes)`, `max(vendes)` i `min(vendes)`, i comprova que coincideixen amb els resultats dels exercicis 1 i 3.
 
 ## Depuració amb VSCode
 
-El següent codi hauria de sumar totes les vendes, però dona un error:
+El següent codi hauria de dir si `"funda"` és a l'inventari, però sempre diu `"No trobat"` encara que hi sigui:
 
 ```python
-vendes = [120, 85, 200, 40, 150, 95]
-for v in vendes:
-    total += v
-print(total)
+inventari = ["cable", "carregador", "auriculars", "funda"]
+trobat = False
+for article in inventari:
+    if article == "funda":
+        trobat = False
+if trobat:
+    print("Trobat")
+else:
+    print("No trobat")
 ```
 
-1. Posa un breakpoint a la línia `total += v` i executa amb F5.
-2. Mira l'error que apareix a la consola de depuració de VSCode just en arrencar.
-3. Identifica quina línia falta i per què el programa no pot arrencar sense ella.
-4. Corregeix-ho i explica per escrit (2-3 línies) la causa del bug.
+1. Posa un breakpoint a la línia de dins de l'`if` i executa amb F5.
+2. Quan el programa s'aturi, mira a la finestra de variables quin valor té `article` i quin valor té `trobat`.
+3. Fes "step over" i comprova si `trobat` canvia de valor.
+4. Corregeix el bug i explica per escrit (2-3 línies) la causa. És un error de sintaxi, d'execució o de lògica? Per què?
 
 ## Com entregar-ho
 
-Un fitxer `.py` amb els 5 exercicis i el codi corregit, més una captura de pantalla de la consola de depuració de VSCode mostrant l'error original.
+Un fitxer `.py` amb els 6 exercicis i el codi corregit, més una captura de pantalla del depurador aturat dins de l'`if` quan `article` val `"funda"`, amb la finestra de variables visible.

@@ -1,5 +1,15 @@
 # Activitat 5.1 — Creació i accés a llistes
 
+## Fitxa de l'activitat
+
+| | |
+| :--- | :--- |
+| **Mòdul** | 0376. Implementació d'aplicacions web |
+| **Resultat d'aprenentatge** | RA5. Utilitza llistes per emmagatzemar i processar col·leccions de dades. |
+| **Tipus** | Activitat d'aprenentatge  |
+| **Avaluació** | Apte / No Apte |
+| **Modalitat** | Individual |
+
 ## Objectiu
 
 Practicar la creació de llistes, l'accés per índex (positiu/negatiu) i el slicing.

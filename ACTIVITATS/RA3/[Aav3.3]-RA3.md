@@ -16,7 +16,7 @@ Aplicar `while` per validar dades d'entrada i distingir el comportament de `brea
 
 ## Avaluació
 
-Aquesta activitat s'avalua amb APTE / NO APTE.
+Aquesta activitat s'avalua **sobre 100**: l'enunciat val 35 punts i la depuració amb VSCode, 65 punts.
 
 ## Enunciat (35p)
 
@@ -46,6 +46,10 @@ Crea un fitxer `activitat_3_3.py`:
        if i == 5:
            i += 1
    ```
+5. Escriu l'esquelet d'un menú amb un `while` que demani una opció (`"a"`, `"b"` o `"s"` per sortir)
+   fins que l'usuari escrigui `"s"`. L'opció `"b"` ha d'imprimir `"Has triat b"`; l'opció `"a"` encara
+   no està feta: deixa-la amb `pass`. Executa'l i, en un comentari, explica què passa quan s'escriu
+   `"a"` i quin error donaria el programa si traguessis el `pass` sense posar-hi res més.
 
 ## Depuració amb VSCode (65p)
 
@@ -70,5 +74,5 @@ print("Endevinat!")
 
 ## Com entregar-ho
 
-Fitxer `.py` amb els 4 apartats i el fitxer de depuració corregit, més captura de pantalla del depurador
+Fitxer `.py` amb els 5 apartats i el fitxer de depuració corregit, més captura de pantalla del depurador
 aturat a l'`if`, mostrant que `correcte` es queda a `False`.

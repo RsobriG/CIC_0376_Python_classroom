@@ -32,10 +32,10 @@ Practicar els mètodes bàsics de strings (`upper`, `lower`, `strip`, `split`, `
 
 ## Activitat 2: Depuració amb VSCode (65p)
 
-Aquest codi hauria de comprovar si una contrasenya conté un espai i, si no en té cap, dir que és vàlida, però sempre diu que és invàlida encara que la contrasenya no tingui cap espai:
+Aquest codi hauria de comprovar si una contrasenya conté un espai i, si no en té cap, dir que és vàlida. Però amb `"Contra senya123"`, que **sí** té un espai, diu que és vàlida:
 
 ```python
-password = "Contrasenya123"
+password = "Contra senya123"
 if password.find(" "):
     print("Vàlida: no conté espais")
 else:
@@ -43,9 +43,9 @@ else:
 ```
 
 1. Posa un breakpoint a la línia del `if` i executa el depurador.
-2. Mira, a la finestra de variables (o al "Debug Console" escrivint `password.find(" ")`), quin valor retorna realment `.find(" ")` quan no troba l'espai.
-3. Identifica per què aquest valor es comporta com a "veritat" (`True`) dins de l'`if`, tot i que sembla que "no ha trobat res".
-4. Corregeix el codi (canviant la condició per una comparació explícita, p. ex. amb `-1` o amb `in`) i explica en 2-3 línies la causa del bug.
+2. Mira, a la finestra de variables (o al "Debug Console" escrivint `password.find(" ")`), quin valor retorna realment `.find(" ")` amb aquesta contrasenya.
+3. Canvia la contrasenya per `"Contrasenya123"` (sense espais) i torna a mirar el valor de `password.find(" ")`. Identifica per què el codi diu «Vàlida» en tots dos casos: quins valors de `.find()` es comporten com a "veritat" (`True`) dins de l'`if` i quin com a "fals" (`False`)? Què passaria amb `" Contrasenya123"` (espai al principi)?
+4. Corregeix el codi (canviant la condició per una comparació explícita, p. ex. amb `-1` o amb `in`), comprova que dona el resultat correcte amb les tres contrasenyes i explica en 2-3 línies la causa del bug.
 
 ## Com entregar-ho
 
